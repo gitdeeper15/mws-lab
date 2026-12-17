@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>mws-lab — Water Scarcity in Morocco</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-logo">mws-lab</a>
+  <ul class="nav-links">
+    <li><a href="index.html" class="active">Home</a></li>
+    <li><a href="dashboard.html">Dashboard</a></li>
+    <li><a href="reports.html">Reports</a></li>
+    <li><a href="documentation.html">Documentation</a></li>
+  </ul>
+  <a href="https://pypi.org/project/mws-lab/" class="nav-cta">pip install mws-lab</a>
+</nav>
+
+<main>
+
+<section class="hero">
+  <div class="hero-badge">
+    <span></span>
+    mws-lab · v1.0.0 · Exploratory Associational Analysis
+  </div>
+  <h1><span class="c-b">Water</span><span class="c-t">Scarcity</span></h1>
+  <p class="hero-sub">
+    Water Scarcity in Morocco<br/>
+    A Multivariate Analysis of Climatic, Agricultural, and Socioeconomic Drivers
+  </p>
+  <div class="hero-quote">
+    "Exploratory Associational Analysis · World Bank Indicators 2000–2025 · OLS Diagnostics · Policy Implications"
+  </div>
+  <div class="hero-actions">
+    <a href="dashboard.html" class="btn-primary">View Dashboard →</a>
+    <a href="documentation.html" class="btn-ghost">Documentation</a>
+    <a href="https://doi.org/10.5281/zenodo.23884236" class="btn-ghost">Read Paper (DOI)</a>
+  </div>
+</section>
+
+<div class="stats-row">
+  <div class="stat"><div class="stat-n">5</div><div class="stat-l">WDI Indicators</div></div>
+  <div class="stat"><div class="stat-n">16</div><div class="stat-l">Model Sample</div></div>
+  <div class="stat"><div class="stat-n">0.812</div><div class="stat-l">Model R²</div></div>
+  <div class="stat"><div class="stat-n">78,500</div><div class="stat-l">Condition Number</div></div>
+  <div class="stat"><div class="stat-n">88%</div><div class="stat-l">Agricultural Share</div></div>
+  <div class="stat"><div class="stat-n">2000–2025</div><div class="stat-l">Panel Window</div></div>
+</div>
+
+<section class="section">
+  <div class="section-label">The Problem</div>
+  <h2 class="section-title">Morocco's Water Trajectory</h2>
+  <p class="section-desc">
+    Morocco's renewable freshwater per capita fell from roughly 2,560 m³ per year in 1960
+    to about 620 m³ in 2020, well inside the United Nations' absolute water-scarcity threshold.
+    Internal renewable water resources stood at 777 m³ per capita in 2022, and the national
+    water-stress index reached 50.75% that year.
+  </p>
+  <div class="card-grid">
+    <div class="card">
+      <div style="font-family:'DM Mono',monospace; font-size:0.72rem; color:var(--violet2); margin-bottom:0.5rem;">PER-CAPITA</div>
+      <h3>2,560 → 620 m³</h3>
+      <p style="font-size:0.85rem; color:var(--muted); margin-top:0.5rem;">
+        Renewable freshwater per capita, 1960 → 2020. Roughly a three-quarters decline.
+      </p>
+    </div>
+    <div class="card">
+      <div style="font-family:'DM Mono',monospace; font-size:0.72rem; color:var(--blue2); margin-bottom:0.5rem;">WATER STRESS</div>
+      <h3>50.75%</h3>
+      <p style="font-size:0.85rem; color:var(--muted); margin-top:0.5rem;">
+        National water-stress index (2022). Withdrawals as a share of renewable resources.
+      </p>
+    </div>
+    <div class="card">
+      <div style="font-family:'DM Mono',monospace; font-size:0.72rem; color:var(--teal2); margin-bottom:0.5rem;">SECTORAL</div>
+      <h3>≈88% Agriculture</h3>
+      <p style="font-size:0.85rem; color:var(--muted); margin-top:0.5rem;">
+        Agriculture absorbs ≈88% of allocation, vs ≈11% drinking water and ≈1% industry.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-label">Key Findings</div>
+  <h2 class="section-title">Six Results</h2>
+  <div class="card-grid">
+    <div class="card">
+      <h3>1 · Per-capita decline</h3>
+      <p style="font-size:0.85rem; color:var(--muted); margin-top:0.5rem;">
+        Renewable water per capita fell by roughly three-quarters between 1960 and 2020.
+      </p>
+    </div>
+    <div class="card">
+      <h3>2 · Agricultural dominance</h3>
+      <p style="font-size:0.85rem; color:var(--muted); margin-top:0.5rem;">
+        Agriculture absorbs ≈88% of total water allocation.
+      </p>
+    </div>
+    <div class="card">
+      <h3>3 · Withdrawals vs. yield</h3>
+      <p style="font-size:0.85rem; color:var(--muted); margin-top:0.5rem;">
+        Withdrawals fell 2000–2010 and stabilized through 2022, while cereal yield rose.
+      </p>
+    </div>
+    <div class="card">
+      <h3>4 · OLS with multicollinearity</h3>
+      <p style="font-size:0.85rem; color:var(--muted); margin-top:0.5rem;">
+        R² = 0.812 (n = 16) but κ(X) ≈ 78,500 signals severe multicollinearity.
+      </p>
+    </div>
+    <div class="card">
+      <h3>5 · Inseparable drivers</h3>
+      <p style="font-size:0.85rem; color:var(--muted); margin-top:0.5rem;">
+        Irrigated land and population growth are strongly inversely correlated (r = −0.89).
+      </p>
+    </div>
+    <div class="card">
+      <h3>6 · Wet year ≠ reversal</h3>
+      <p style="font-size:0.85rem; color:var(--muted); margin-top:0.5rem;">
+        The 2025–2026 rebound is a storage buffer, not a reversal of the long-run decline.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-label">Reproducibility</div>
+  <h2 class="section-title">Run the Analysis</h2>
+  <div class="status-box">
+    <div class="status-row">
+      <span class="status-key">Manuscript (PDF)</span>
+      <span class="badge badge-ok">Published · Zenodo</span>
+    </div>
+    <div class="status-row">
+      <span class="status-key">Figures (7)</span>
+      <span class="badge badge-ok">Published · Figshare</span>
+    </div>
+    <div class="status-row">
+      <span class="status-key">World Bank data extract</span>
+      <span class="badge badge-ok">Open (CC-BY-4.0)</span>
+    </div>
+    <div class="status-row">
+      <span class="status-key">Python package</span>
+      <span class="badge badge-ok">PyPI · mws-lab</span>
+    </div>
+    <div class="status-row">
+      <span class="status-key">Website</span>
+      <span class="badge badge-ok">mws-lab.netlify.app</span>
+    </div>
+    <div class="status-row">
+      <span class="status-key">Causal claims</span>
+      <span class="badge badge-warn">None (associational)</span>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="text-align:center;">
+  <div class="section-label">Explore</div>
+  <h2 class="section-title">View the Full Analysis</h2>
+  <p class="section-desc" style="margin-left:auto; margin-right:auto;">
+    Live dashboard, detailed documentation, and the full manuscript.
+  </p>
+  <a href="dashboard.html" class="btn-primary" style="font-size:1rem; padding:0.9rem 2.5rem;">
+    Open Dashboard →
+  </a>
+</section>
+
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="logo">mws-lab</div>
+        <p>Water Scarcity in Morocco — A Multivariate Analysis of Climatic, Agricultural, and Socioeconomic Drivers.</p>
+        <p>Exploratory associational analysis. No causal claims.</p>
+        <div class="footer-meta">
+          Version 1.0.0 · November 2026<br/>
+          ORCID: <a href="https://orcid.org/0009-0003-8903-0029">0009-0003-8903-0029</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="dashboard.html">Dashboard</a></li>
+          <li><a href="reports.html">Reports</a></li>
+          <li><a href="documentation.html">Documentation</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Code Repositories</h4>
+        <ul>
+          <li><a href="https://github.com/gitdeeper15/mws-lab">GitHub (Primary)</a></li>
+          <li><a href="https://gitlab.com/gitdeeper15/mws-lab">GitLab</a></li>
+          <li><a href="https://codeberg.org/gitdeeper15/mws-lab">Codeberg</a></li>
+          <li><a href="https://bitbucket.org/gitdeeper15/mws-lab">Bitbucket</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Resources</h4>
+        <ul>
+          <li><a href="https://doi.org/10.5281/zenodo.23884236">Zenodo DOI</a></li>
+          <li><a href="https://doi.org/10.17605/OSF.IO/5EQC9">OSF Registration</a></li>
+          <li><a href="https://pypi.org/project/mws-lab">PyPI Package</a></li>
+          <li><a href="https://doi.org/10.6084/m9.figshare.34884417">Figshare Archive</a></li>
+          <li><a href="https://orcid.org/0009-0003-8903-0029">ORCID Profile</a></li>
+          <li><a href="mailto:gitdeeper@gmail.com">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>Copyright © mws-lab 2026 | All rights reserved</p>
+      <div class="flinks">
+        <a href="https://github.com/gitdeeper15/mws-lab">GitHub</a>
+        <a href="https://gitlab.com/gitdeeper15/mws-lab">GitLab</a>
+        <a href="https://orcid.org/0009-0003-8903-0029">ORCID</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

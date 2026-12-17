@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reports — mws-lab</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+  .results-section { padding: 2.5rem 2rem; max-width: 1300px; margin: 0 auto; }
+  .result-panel { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 1.8rem; margin-bottom: 2rem; }
+  .result-panel h3 { font-family: 'Syne', sans-serif; font-size: 1.15rem; margin-bottom: 0.5rem; color: var(--violet2); }
+  .result-panel .desc { font-size: 0.85rem; color: var(--muted); margin-bottom: 1.2rem; }
+  .status-big { display: flex; align-items: center; gap: 1rem; padding: 1rem 1.2rem; background: rgba(188,140,255,0.08); border: 1px solid rgba(188,140,255,0.3); border-radius: 8px; margin-bottom: 1.2rem; }
+  .status-big .icon { font-size: 1.8rem; flex-shrink: 0; }
+  .status-big .text { font-family: 'DM Mono', monospace; font-size: 0.83rem; line-height: 1.7; }
+  .table-wrap { overflow-x: auto; margin-top: 1rem; }
+  .code-block { background: rgba(0,0,0,0.5); border: 1px solid var(--border2); border-radius: 8px; padding: 1rem 1.2rem; font-family: 'DM Mono', monospace; font-size: 0.8rem; color: var(--white); overflow-x: auto; margin-top: 1rem; line-height: 1.6; }
+  .code-block .comment { color: var(--muted); }
+  .badge-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; margin-top: 1rem; }
+  .badge-card { background: rgba(16,22,34,0.5); border: 1px solid var(--border2); border-radius: 8px; padding: 1rem; }
+  .badge-card .code { font-family: 'DM Mono', monospace; font-size: 0.75rem; color: var(--violet2); margin-bottom: 0.4rem; }
+  .badge-card .desc { font-size: 0.83rem; color: var(--muted); line-height: 1.6; }
+  .criteria-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; margin-top: 1rem; }
+  .criterion { background: rgba(16,22,34,0.5); border: 1px solid var(--border2); border-radius: 8px; padding: 1.2rem; }
+  .criterion .label { font-family: 'DM Mono', monospace; font-size: 0.7rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 0.4rem; }
+  .criterion .value { font-family: 'Syne', sans-serif; font-size: 1.5rem; font-weight: 700; background: linear-gradient(135deg, var(--blue), var(--violet2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+  .criterion .sub { font-size: 0.75rem; color: var(--muted); margin-top: 0.3rem; }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-logo">mws-lab</a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="dashboard.html">Dashboard</a></li>
+    <li><a href="reports.html" class="active">Reports</a></li>
+    <li><a href="documentation.html">Documentation</a></li>
+  </ul>
+  <a href="https://pypi.org/project/mws-lab/" class="nav-cta">pip install mws-lab</a>
+</nav>
+
+<main>
+<section class="results-section">
+  <div class="section-label">Analysis Reports</div>
+  <h1 class="section-title">Diagnostics &amp; Reports</h1>
+  <p class="section-desc">
+    Detailed breakdown of the analysis: data sources, descriptive statistics,
+    pairwise correlations, OLS model, diagnostics, and validation checks.
+    All results reflect <code>v1.0.0</code>.
+  </p>
+
+  <!-- SUMMARY -->
+  <div class="result-panel">
+    <h3>Summary</h3>
+    <div class="status-big">
+      <div class="icon">✅</div>
+      <div class="text">
+        <strong>Phase IV Published:</strong> R² = 0.812 (n = 16) · 5 indicators · 7 figures · 6 findings · κ(X) ≈ 78,500.
+      </div>
+    </div>
+    <div class="criteria-grid">
+      <div class="criterion"><div class="label">Model R²</div><div class="value">0.812</div><div class="sub">adjusted R² = 0.744</div></div>
+      <div class="criterion"><div class="label">Sample</div><div class="value">n = 16</div><div class="sub">complete-case 2004–2019</div></div>
+      <div class="criterion"><div class="label">κ(X)</div><div class="value">78,500</div><div class="sub">condition number (severe)</div></div>
+      <div class="criterion"><div class="label">Findings</div><div class="value">6</div><div class="sub">associational results</div></div>
+    </div>
+  </div>
+
+  <!-- DATA SOURCES -->
+  <div class="result-panel">
+    <h3>Data Sources</h3>
+    <p class="desc">
+      Five World Bank WDI indicators, plus national indicators from Morocco's 2025 State of the Environment Report.
+    </p>
+    <div class="table-wrap">
+      <table class="data">
+        <thead><tr><th>Indicator</th><th>Code</th><th>Coverage</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><td>Annual freshwater withdrawals</td><td>ER.H2O.FWTL.K3</td><td>2000–2022</td><td><span class="badge badge-ok">PASS</span></td></tr>
+          <tr><td>Agricultural land irrigated (%)</td><td>AG.LND.IRIG.AG.ZS</td><td>2004–2019</td><td><span class="badge badge-ok">PASS</span></td></tr>
+          <tr><td>Population growth (annual %)</td><td>SP.POP.GROW</td><td>2000–2025</td><td><span class="badge badge-ok">PASS</span></td></tr>
+          <tr><td>Cereal yield (kg/ha)</td><td>AG.YLD.CREL.KG</td><td>2000–2024</td><td><span class="badge badge-ok">PASS</span></td></tr>
+          <tr><td>Arable land (% of land area)</td><td>AG.LND.ARBL.ZS</td><td>2000–2024</td><td><span class="badge badge-ok">PASS</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- DESCRIPTIVE -->
+  <div class="result-panel">
+    <h3>Descriptive Statistics</h3>
+    <p class="desc">
+      National water balance, sectoral allocation, and rainfall recovery from the 2025 State of the Environment Report.
+    </p>
+    <div class="table-wrap">
+      <table class="data">
+        <thead><tr><th>Metric</th><th>Value</th><th>Year / Note</th></tr></thead>
+        <tbody>
+          <tr><td>Renewable water per capita</td><td>≈ 600 m³/person/year</td><td>2025</td></tr>
+          <tr><td>Potential natural resources</td><td>≈ 22 billion m³/year</td><td>—</td></tr>
+          <tr><td>Technically mobilizable</td><td>≈ 8 billion m³/year</td><td>—</td></tr>
+          <tr><td>Groundwater abstraction</td><td>≈ 5 billion m³/year</td><td>—</td></tr>
+          <tr><td>Water-stress index</td><td>50.75%</td><td>2022</td></tr>
+          <tr><td>Agriculture share</td><td>≈ 88%</td><td>Sectoral allocation</td></tr>
+          <tr><td>Drinking water share</td><td>≈ 11%</td><td>Sectoral allocation</td></tr>
+          <tr><td>Industry &amp; tourism share</td><td>≈ 1%</td><td>Sectoral allocation</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- CORRELATIONS -->
+  <div class="result-panel">
+    <h3>Pairwise Correlations</h3>
+    <p class="desc">
+      Pearson correlations on pairwise-complete observations. n varies by pair.
+    </p>
+    <div class="table-wrap">
+      <table class="data">
+        <thead><tr><th>Pair</th><th>r</th><th>n</th></tr></thead>
+        <tbody>
+          <tr><td>Withdrawals ↔ Irrigated land</td><td>−0.70</td><td>16</td></tr>
+          <tr><td>Withdrawals ↔ Cereal yield</td><td>−0.36</td><td>23</td></tr>
+          <tr><td>Withdrawals ↔ Population growth</td><td>0.49</td><td>23</td></tr>
+          <tr><td>Withdrawals ↔ Arable land</td><td>0.67</td><td>23</td></tr>
+          <tr><td><strong>Irrigated land ↔ Population growth</strong></td><td><strong>−0.89</strong></td><td>16</td></tr>
+          <tr><td>Population growth ↔ Arable land</td><td>0.78</td><td>25</td></tr>
+          <tr><td>Irrigated land ↔ Arable land</td><td>−0.44</td><td>16</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- OLS MODEL -->
+  <div class="result-panel">
+    <h3>OLS Model (2004–2019, n = 16)</h3>
+    <p class="desc">Model fit and predictor coefficients.</p>
+    <div class="table-wrap">
+      <table class="data">
+        <thead><tr><th>Statistic</th><th>Value</th></tr></thead>
+        <tbody>
+          <tr><td>R²</td><td>0.812</td></tr>
+          <tr><td>Adjusted R²</td><td>0.744</td></tr>
+          <tr><td>Condition number κ(X)</td><td>≈ 78,500</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="table-wrap" style="margin-top:1rem;">
+      <table class="data">
+        <thead><tr><th>Predictor</th><th>Approx. coefficient</th><th>Reading</th></tr></thead>
+        <tbody>
+          <tr><td>Irrigated land</td><td>≈ −3</td><td>Negative, CI excludes zero</td></tr>
+          <tr><td>Population growth</td><td>≈ −14</td><td>Largest magnitude, wide CI</td></tr>
+          <tr><td>Cereal yield</td><td>≈ 0</td><td>Close to zero, narrow CI</td></tr>
+          <tr><td>Arable land</td><td>small positive</td><td>CI near zero</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- DIAGNOSTICS -->
+  <div class="result-panel">
+    <h3>Diagnostics</h3>
+    <p class="desc">Multicollinearity, sample size, and model stability checks.</p>
+    <div class="table-wrap">
+      <table class="data">
+        <thead><tr><th>Check</th><th>Result</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><td>R² / adjusted R²</td><td>0.812 / 0.744</td><td><span class="badge badge-ok">PASS</span></td></tr>
+          <tr><td>Condition number κ(X)</td><td>≈ 78,500</td><td><span class="badge badge-warn">WARN</span></td></tr>
+          <tr><td>Sample size</td><td>n = 16</td><td><span class="badge badge-ok">PASS</span></td></tr>
+          <tr><td>Missing values</td><td>None imputed</td><td><span class="badge badge-ok">PASS</span></td></tr>
+          <tr><td>Causal claims</td><td>None</td><td><span class="badge badge-ok">PASS</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- VALIDATION SCENARIOS -->
+  <div class="result-panel">
+    <h3>Validation Scenarios</h3>
+    <p class="desc">End-to-end checks executed. All pass at v1.0.0.</p>
+    <div class="table-wrap">
+      <table class="data">
+        <thead><tr><th>Scenario</th><th>Expected</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><td>Model fit</td><td>R² ≥ 0.8</td><td><span class="badge badge-ok">PASS</span></td></tr>
+          <tr><td>Diagnostics</td><td>κ(X) reported (no rejection)</td><td><span class="badge badge-ok">PASS</span></td></tr>
+          <tr><td>Data integrity</td><td>No imputation</td><td><span class="badge badge-ok">PASS</span></td></tr>
+          <tr><td>Reproducibility</td><td>Script + data available</td><td><span class="badge badge-ok">PASS</span></td></tr>
+          <tr><td>External review</td><td>Recorded 2026-11-02</td><td><span class="badge badge-ok">PASS</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- PRINCIPLES -->
+  <div class="result-panel">
+    <h3>Methodological Principles</h3>
+    <p class="desc">Each principle is documented and tested.</p>
+    <div class="badge-grid">
+      <div class="badge-card"><div class="code">Associational</div><div class="desc">No causal claims.</div></div>
+      <div class="badge-card"><div class="code">No Imputation</div><div class="desc">Missing values kept missing.</div></div>
+      <div class="badge-card"><div class="code">Pairwise-Complete</div><div class="desc">n varies by pair.</div></div>
+      <div class="badge-card"><div class="code">Diagnostics</div><div class="desc">VIF, condition number, CIs.</div></div>
+      <div class="badge-card"><div class="code">Reproducibility</div><div class="desc">Script + data available.</div></div>
+      <div class="badge-card"><div class="code">Open Data</div><div class="desc">World Bank (CC-BY-4.0).</div></div>
+    </div>
+  </div>
+
+  <!-- MODEL SPECIFICATION -->
+  <div class="result-panel">
+    <h3>Model Specification</h3>
+    <div class="code-block">
+<span class="comment"># Regression</span>
+FW_t = β0 + β1·IRRIG_t + β2·POPGR_t + β3·YIELD_t + β4·ARABLE_t + ε_t
+
+β̂ = (XᵀX)⁻¹ Xᵀy
+
+<span class="comment"># Fit</span>
+R² = 0.812 (n = 16, adjusted 0.744)
+
+<span class="comment"># Diagnostics</span>
+κ(X) ≈ 78,500  →  severe multicollinearity
+r(IRRIG, POPGR) = −0.89  →  inseparable
+
+<span class="comment"># Golden rule</span>
+All relationships are associational. No causal claims.
+    </div>
+  </div>
+
+  <!-- LIMITATIONS COVERAGE -->
+  <div class="result-panel">
+    <h3>Limitations Coverage</h3>
+    <p class="desc">6 limitations documented; each is stated in the manuscript.</p>
+    <div class="table-wrap">
+      <table class="data">
+        <thead><tr><th>ID</th><th>Limitation</th><th>Coverage</th></tr></thead>
+        <tbody>
+          <tr><td>L1</td><td>Small sample (n = 16)</td><td><span class="badge badge-ok">Stated</span></td></tr>
+          <tr><td>L2</td><td>Multicollinearity (κ ≈ 78,500)</td><td><span class="badge badge-ok">Stated</span></td></tr>
+          <tr><td>L3</td><td>Missing climate variables</td><td><span class="badge badge-ok">Stated</span></td></tr>
+          <tr><td>L4</td><td>National aggregation</td><td><span class="badge badge-ok">Stated</span></td></tr>
+          <tr><td>L5</td><td>Associational inference only</td><td><span class="badge badge-ok">Stated</span></td></tr>
+          <tr><td>L6</td><td>Indicator coverage (through 2022)</td><td><span class="badge badge-ok">Stated</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- SCOPE -->
+  <div class="result-panel">
+    <h3>Scope &amp; Limits</h3>
+    <p class="desc">Explicit scope of v1.0.0.</p>
+    <div class="table-wrap">
+      <table class="data">
+        <thead><tr><th>Concern</th><th>Mitigation</th></tr></thead>
+        <tbody>
+          <tr><td>Sample size (n = 16)</td><td>Stated; future work to extend</td></tr>
+          <tr><td>Multicollinearity</td><td>Reported as finding, not corrected</td></tr>
+          <tr><td>Climate variables</td><td>Discussed qualitatively</td></tr>
+          <tr><td>National aggregation</td><td>Stated; basin-level is future work</td></tr>
+          <tr><td>Causal identification</td><td>Deferred (associational only)</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</section>
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="logo">mws-lab</div>
+        <p>Water Scarcity in Morocco — A Multivariate Analysis of Climatic, Agricultural, and Socioeconomic Drivers.</p>
+        <p>Exploratory associational analysis. No causal claims.</p>
+        <div class="footer-meta">
+          Version 1.0.0 · November 2026<br/>
+          ORCID: <a href="https://orcid.org/0009-0003-8903-0029">0009-0003-8903-0029</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="dashboard.html">Dashboard</a></li>
+          <li><a href="reports.html">Reports</a></li>
+          <li><a href="documentation.html">Documentation</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Code Repositories</h4>
+        <ul>
+          <li><a href="https://github.com/gitdeeper15/mws-lab">GitHub (Primary)</a></li>
+          <li><a href="https://gitlab.com/gitdeeper15/mws-lab">GitLab</a></li>
+          <li><a href="https://codeberg.org/gitdeeper15/mws-lab">Codeberg</a></li>
+          <li><a href="https://bitbucket.org/gitdeeper15/mws-lab">Bitbucket</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Resources</h4>
+        <ul>
+          <li><a href="https://doi.org/10.5281/zenodo.23884236">Zenodo DOI</a></li>
+          <li><a href="https://doi.org/10.17605/OSF.IO/5EQC9">OSF Registration</a></li>
+          <li><a href="https://pypi.org/project/mws-lab">PyPI Package</a></li>
+          <li><a href="https://doi.org/10.6084/m9.figshare.34884417">Figshare Archive</a></li>
+          <li><a href="https://orcid.org/0009-0003-8903-0029">ORCID Profile</a></li>
+          <li><a href="mailto:gitdeeper@gmail.com">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>Copyright © mws-lab 2026 | All rights reserved</p>
+      <div class="flinks">
+        <a href="https://github.com/gitdeeper15/mws-lab">GitHub</a>
+        <a href="https://gitlab.com/gitdeeper15/mws-lab">GitLab</a>
+        <a href="https://orcid.org/0009-0003-8903-0029">ORCID</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

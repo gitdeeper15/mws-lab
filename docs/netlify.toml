@@ -1,0 +1,27 @@
+[build]
+  publish = "public"
+
+[[redirects]]
+  from = "/doi"
+  to = "https://doi.org/10.5281/zenodo.23884236"
+  status = 302
+
+[[redirects]]
+  from = "/figshare"
+  to = "https://doi.org/10.6084/m9.figshare.34884417"
+  status = 302
+
+[[redirects]]
+  from = "/pypi"
+  to = "https://pypi.org/project/mws-lab/"
+  status = 302
+
+[[redirects]]
+  from = "/orcid"
+  to = "https://orcid.org/0009-0003-8903-0029"
+  status = 302
+
+[[redirects]]
+  from = "/data"
+  to = "https://data.worldbank.org/country/morocco"
+  status = 302

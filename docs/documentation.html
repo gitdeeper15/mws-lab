@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Documentation — mws-lab</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+  .docs-layout { display: grid; grid-template-columns: 260px 1fr; gap: 2rem; max-width: 1300px; margin: 0 auto; padding: 2rem; }
+  .docs-sidebar { position: sticky; top: 88px; align-self: start; max-height: calc(100vh - 100px); overflow-y: auto; padding-right: 1rem; border-right: 1px solid var(--border2); }
+  .docs-sidebar h3 { font-family: 'Syne', sans-serif; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); margin-bottom: 1rem; padding-left: 0.5rem; }
+  .docs-sidebar ul { list-style: none; padding: 0; margin: 0; }
+  .docs-sidebar li { margin: 0; }
+  .docs-sidebar a { display: block; padding: 0.45rem 0.7rem; font-size: 0.82rem; color: var(--muted); text-decoration: none; border-radius: 5px; transition: background 0.2s, color 0.2s; border-left: 2px solid transparent; }
+  .docs-sidebar a:hover { background: rgba(88,166,255,0.06); color: var(--white); }
+  .docs-sidebar a.active { background: rgba(188,140,255,0.1); color: var(--violet2); border-left-color: var(--violet2); }
+  .docs-content h1 { font-family: 'Syne', sans-serif; font-size: clamp(1.8rem, 3.5vw, 2.4rem); font-weight: 700; margin-bottom: 1rem; }
+  .docs-content h2 { font-family: 'Syne', sans-serif; font-size: 1.4rem; margin: 3rem 0 1rem; padding-top: 1rem; border-top: 1px solid var(--border2); color: var(--violet2); }
+  .docs-content h2:first-of-type { margin-top: 1rem; border-top: none; }
+  .docs-content h3 { font-family: 'Syne', sans-serif; font-size: 1.05rem; margin: 1.8rem 0 0.6rem; color: var(--white); }
+  .docs-content p { font-size: 0.9rem; color: var(--muted); line-height: 1.85; margin-bottom: 1rem; }
+  .docs-content ul, .docs-content ol { padding-left: 1.5rem; margin-bottom: 1rem; color: var(--muted); font-size: 0.88rem; line-height: 1.9; }
+  .docs-content li { margin-bottom: 0.35rem; }
+  .docs-content code { font-family: 'DM Mono', monospace; font-size: 0.82rem; background: rgba(88,166,255,0.1); padding: 0.12rem 0.4rem; border-radius: 3px; color: var(--blue2); }
+  .docs-content pre { background: rgba(0,0,0,0.5); border: 1px solid var(--border); border-radius: 8px; padding: 1.2rem; overflow-x: auto; font-family: 'DM Mono', monospace; font-size: 0.78rem; line-height: 1.75; color: var(--white); margin-bottom: 1.2rem; white-space: pre; }
+  .docs-content pre code { background: transparent; padding: 0; color: var(--white); font-size: inherit; }
+  .docs-content blockquote { border-left: 3px solid var(--violet2); padding: 0.7rem 1.2rem; margin: 1.5rem 0; background: rgba(188,140,255,0.05); border-radius: 0 8px 8px 0; color: var(--white); font-style: italic; font-size: 0.88rem; }
+  .docs-content table { width: 100%; border-collapse: collapse; margin: 1.2rem 0; font-size: 0.82rem; }
+  .docs-content th { background: var(--steel); color: var(--white); padding: 0.6rem 0.9rem; text-align: left; font-family: 'Syne', sans-serif; font-size: 0.76rem; border: 1px solid rgba(88,166,255,0.25); }
+  .docs-content td { padding: 0.55rem 0.9rem; border: 1px solid var(--border2); color: var(--muted); font-family: 'DM Mono', monospace; font-size: 0.76rem; }
+  .docs-content td:first-child { color: var(--white); font-family: 'DM Sans', sans-serif; }
+  .callout { background: rgba(210,153,34,0.08); border: 1px solid rgba(210,153,34,0.3); border-radius: 8px; padding: 1rem 1.2rem; margin: 1.2rem 0; font-size: 0.85rem; color: var(--amber); line-height: 1.7; }
+  .callout.blue { background: rgba(88,166,255,0.08); border-color: rgba(88,166,255,0.3); color: var(--blue2); }
+  .callout.violet { background: rgba(188,140,255,0.08); border-color: rgba(188,140,255,0.3); color: var(--violet2); }
+  .callout.teal { background: rgba(86,211,100,0.08); border-color: rgba(86,211,100,0.3); color: var(--teal2); }
+  .key-value { display: grid; grid-template-columns: 180px 1fr; gap: 0.4rem 1rem; font-size: 0.85rem; margin: 1rem 0; }
+  .key-value .k { font-family: 'DM Mono', monospace; color: var(--muted); }
+  .key-value .v { color: var(--white); }
+  @media (max-width: 900px) {
+    .docs-layout { grid-template-columns: 1fr; }
+    .docs-sidebar { position: static; max-height: none; border-right: none; border-bottom: 1px solid var(--border2); padding-bottom: 1rem; margin-bottom: 1rem; }
+    .docs-sidebar ul { display: flex; flex-wrap: wrap; gap: 0.3rem; }
+    .docs-sidebar li { flex: 0 0 auto; }
+    .docs-sidebar a { padding: 0.3rem 0.6rem; font-size: 0.75rem; }
+    .key-value { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-logo">mws-lab</a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="dashboard.html">Dashboard</a></li>
+    <li><a href="reports.html">Reports</a></li>
+    <li><a href="documentation.html" class="active">Documentation</a></li>
+  </ul>
+  <a href="https://pypi.org/project/mws-lab/" class="nav-cta">pip install mws-lab</a>
+</nav>
+
+<main>
+<div class="docs-layout">
+
+<aside class="docs-sidebar">
+  <h3>Documentation</h3>
+  <ul id="toc">
+    <li><a href="#overview">Overview</a></li>
+    <li><a href="#methodology">Methodology</a></li>
+    <li><a href="#data-sources">Data Sources</a></li>
+    <li><a href="#ols-model">OLS Model</a></li>
+    <li><a href="#reproducibility">Reproducibility</a></li>
+    <li><a href="#findings">Key Findings</a></li>
+    <li><a href="#limitations">Limitations</a></li>
+    <li><a href="#structure">Repository Structure</a></li>
+    <li><a href="#pipeline">Analysis Pipeline</a></li>
+    <li><a href="#validation">Validation</a></li>
+    <li><a href="#limits">Scope &amp; Limits</a></li>
+    <li><a href="#citation">Citation</a></li>
+    <li><a href="#status">Status</a></li>
+  </ul>
+</aside>
+
+<article class="docs-content">
+
+<h1>mws-lab Documentation</h1>
+<p>
+  A complete reference for mws-lab — Water Scarcity in Morocco:
+  the methodology, the data sources, the OLS model, the diagnostics,
+  the repository structure, the analysis pipeline, and the validation checks.
+</p>
+
+<div class="callout violet">
+  <strong>Published research.</strong> mws-lab is at v1.0.0.
+  The manuscript, figures, data, and Python package are all published
+  (Zenodo, Figshare, PyPI). The analysis is exploratory and associational;
+  no causal claims are made.
+</div>
+
+<!-- ============================================================ -->
+<h2 id="overview">Overview</h2>
+
+<p>
+  <strong>mws-lab</strong> is an exploratory analysis of the climatic,
+  agricultural, and socioeconomic drivers of national freshwater withdrawals
+  in Morocco (2000–2025). It uses five publicly available World Bank indicators,
+  supplemented by national indicators from Morocco's 2025 State of the
+  Environment Report.
+</p>
+
+<div class="key-value">
+  <span class="k">Project</span><span class="v">mws-lab</span>
+  <span class="k">Full title</span><span class="v">Water Scarcity in Morocco</span>
+  <span class="k">Version</span><span class="v">1.0.0</span>
+  <span class="k">Stage</span><span class="v">Published · Exploratory associational analysis</span>
+  <span class="k">License</span><span class="v">MIT (code) · CC-BY-4.0 (manuscript, figures, docs)</span>
+  <span class="k">Domain</span><span class="v">Earth &amp; Environmental Sciences</span>
+  <span class="k">DOI</span><span class="v">10.5281/zenodo.23884236</span>
+</div>
+
+<blockquote>
+  "Morocco's renewable freshwater per capita fell from roughly 2,560 m³ per year
+  in 1960 to about 620 m³ in 2020, well inside the United Nations' absolute
+  water-scarcity threshold."
+</blockquote>
+
+<!-- ============================================================ -->
+<h2 id="methodology">Methodology</h2>
+
+<p>
+  The analysis is <strong>exploratory and associational</strong>. It is not designed
+  to establish causal attribution. All relationships are reported as associations,
+  not as causal effects.
+</p>
+
+<h3>Analytical Workflow</h3>
+
+<pre><code>1. Data Acquisition     →  World Bank WDI + SoE 2025
+2. Data Harmonization   →  Units · periods · metadata
+3. Quality Control      →  Missingness · outliers · source
+4. Exploratory Analysis →  Descriptives · trends
+5. Empirical Modelling  →  Correlation · OLS (validated)
+6. Robustness Checks    →  Diagnostics · specifications
+7. Interpretation       →  Policy implications · limits</code></pre>
+
+<h3>Regression Specification</h3>
+
+<pre><code>FW_t = β0 + β1·IRRIG_t + β2·POPGR_t + β3·YIELD_t + β4·ARABLE_t + ε_t
+
+β̂ = (XᵀX)⁻¹ Xᵀy</code></pre>
+
+<table>
+  <thead><tr><th>Symbol</th><th>Variable</th></tr></thead>
+  <tbody>
+    <tr><td>FW</td><td>Annual freshwater withdrawals</td></tr>
+    <tr><td>IRRIG</td><td>Irrigated share of agricultural land</td></tr>
+    <tr><td>POPGR</td><td>Population growth rate</td></tr>
+    <tr><td>YIELD</td><td>Cereal yield</td></tr>
+    <tr><td>ARABLE</td><td>Arable land share</td></tr>
+  </tbody>
+</table>
+
+<!-- ============================================================ -->
+<h2 id="data-sources">Data Sources</h2>
+
+<h3>1. World Bank WDI</h3>
+
+<table>
+  <thead><tr><th>Indicator</th><th>Code</th><th>Coverage</th></tr></thead>
+  <tbody>
+    <tr><td>Arable land (% of land area)</td><td>AG.LND.ARBL.ZS</td><td>2000–2024</td></tr>
+    <tr><td>Agricultural land irrigated (%)</td><td>AG.LND.IRIG.AG.ZS</td><td>2004–2019</td></tr>
+    <tr><td>Cereal yield (kg/ha)</td><td>AG.YLD.CREL.KG</td><td>2000–2024</td></tr>
+    <tr><td>Annual freshwater withdrawals</td><td>ER.H2O.FWTL.K3</td><td>2000–2022</td></tr>
+    <tr><td>Population growth (annual %)</td><td>SP.POP.GROW</td><td>2000–2025</td></tr>
+  </tbody>
+</table>
+
+<h3>2. Morocco State of the Environment Report 2025</h3>
+
+<p>
+  Renewable water resources per capita, potential and mobilizable water resources,
+  groundwater abstraction, sectoral water allocation, seasonal rainfall, and
+  national dam-filling rates for 2025 and 2026.
+</p>
+
+<div class="callout blue">
+  <strong>No imputation, no interpolation.</strong> Missing values are kept missing.
+  The complete-case sample for the OLS model is 2004–2019 (n = 16).
+</div>
+
+<!-- ============================================================ -->
+<h2 id="ols-model">OLS Model</h2>
+
+<p>
+  The regression is estimated by ordinary least squares on the complete-case
+  window 2004–2019 (n = 16), limited by the irrigated-land series.
+</p>
+
+<pre><code>R² = 0.812          (adjusted R² = 0.744)
+κ(X) ≈ 78,500       (condition number — severe multicollinearity)
+n = 16              (complete-case window 2004–2019)</code></pre>
+
+<table>
+  <thead><tr><th>Predictor</th><th>Approx. coefficient</th><th>Reading</th></tr></thead>
+  <tbody>
+    <tr><td>Irrigated land</td><td>≈ −3</td><td>Negative, CI excludes zero</td></tr>
+    <tr><td>Population growth</td><td>≈ −14</td><td>Largest magnitude, wide CI</td></tr>
+    <tr><td>Cereal yield</td><td>≈ 0</td><td>Close to zero, narrow CI</td></tr>
+    <tr><td>Arable land</td><td>small positive</td><td>CI near zero</td></tr>
+  </tbody>
+</table>
+
+<div class="callout">
+  <strong>Multicollinearity as a finding.</strong> With κ(X) ≈ 78,500, individual
+  coefficient magnitudes and signs are unstable and must not be read as independent
+  causal effects. The model is reported as a description of joint explanatory power.
+</div>
+
+<!-- ============================================================ -->
+<h2 id="reproducibility">Reproducibility</h2>
+
+<p>To reproduce the analysis:</p>
+
+<pre><code># 1. Install the package
+pip install mws-lab
+
+# 2. Fetch the World Bank data
+python -c "from mws_lab import fetch; fetch.main()"
+
+# 3. Or: fetch manually
+#    Download the five WDI indicators for Morocco, 2000–2025
+#    Keep missing values missing
+#    Restrict the regression to 2004–2019 (n = 16)
+#    Estimate by OLS; report R², adjusted R², κ(X), CIs, VIFs</code></pre>
+
+<p>
+  The full manuscript, all seven figures, and the analysis pipeline are
+  available in the repository and on Zenodo/Figshare.
+</p>
+
+<!-- ============================================================ -->
+<h2 id="findings">Key Findings</h2>
+
+<table>
+  <thead><tr><th>#</th><th>Finding</th></tr></thead>
+  <tbody>
+    <tr><td>1</td><td>Per-capita renewable water fell by roughly three-quarters (1960–2020)</td></tr>
+    <tr><td>2</td><td>Agriculture absorbs ≈ 88% of total water allocation</td></tr>
+    <tr><td>3</td><td>Withdrawals fell 2000–2010 and stabilized through 2022</td></tr>
+    <tr><td>4</td><td>R² = 0.812 (n = 16), κ(X) ≈ 78,500 (severe multicollinearity)</td></tr>
+    <tr><td>5</td><td>Irrigated land ↔ population growth: r = −0.89 (inseparable)</td></tr>
+    <tr><td>6</td><td>The 2025–2026 rebound is a storage buffer, not a reversal</td></tr>
+  </tbody>
+</table>
+
+<!-- ============================================================ -->
+<h2 id="limitations">Limitations</h2>
+
+<table>
+  <thead><tr><th>Type</th><th>Concern</th></tr></thead>
+  <tbody>
+    <tr><td>Sample size</td><td>n = 16, limited by irrigated-land series</td></tr>
+    <tr><td>Multicollinearity</td><td>κ(X) ≈ 78,500; coefficients unstable</td></tr>
+    <tr><td>Missing climate</td><td>No rainfall, temperature, ET in regression</td></tr>
+    <tr><td>Aggregation</td><td>National indicators mask basin heterogeneity</td></tr>
+    <tr><td>Inference</td><td>All relationships are associational</td></tr>
+    <tr><td>Coverage</td><td>Withdrawals reported only through 2022</td></tr>
+  </tbody>
+</table>
+
+<!-- ============================================================ -->
+<h2 id="structure">Repository Structure</h2>
+
+<pre><code>mws-lab/
+├── README.md
+├── AUTHORS.md
+├── CHANGELOG.md
+├── CITATION.cff
+├── CONTRIBUTING.md
+├── LICENSE
+├── MANIFEST.in
+├── VERSION
+├── pyproject.toml
+├── requirements.txt
+├── setup.py
+├── setup.cfg
+├── upload_morocco.py
+│
+├── mws_lab/                      # Python package
+│   ├── __init__.py
+│   ├── fetch.py
+│   └── data/
+│       ├── worldbank_data.csv
+│       └── input.json
+│
+├── DATA/
+│   └── raw/
+│       ├── fetch_worldbank_data.py
+│       ├── worldbank_data.csv
+│       └── input.json
+│
+├── ANALYSIS/
+│   ├── ANALYSIS_REPORT.md
+│   └── analysis_insights.json
+│
+├── PUBLICATION/
+│   ├── water_scarcity_morocco.pdf
+│   ├── figures/
+│   ├── Netlify/
+│   │   └── public/
+│   ├── credit_table.md
+│   ├── manifest.json
+│   └── netlify.toml
+│
+├── REPORTS/
+├── EXTERNAL_REVIEW/
+├── VALIDATION/
+└── docs/
+    ├── ITERATION_LOG.md
+    └── comprehensive_audit_report.json</code></pre>
+
+<!-- ============================================================ -->
+<h2 id="pipeline">Analysis Pipeline</h2>
+
+<p>
+  The Python package <code>mws-lab</code> includes a fetch script
+  (<code>mws_lab/fetch.py</code>) that downloads the five World Bank indicators.
+</p>
+
+<pre><code># Install
+pip install mws-lab
+
+# Fetch data
+python -c "from mws_lab import fetch; fetch.main()"
+
+# Or use the console script
+mws-lab-fetch</code></pre>
+
+<p>
+  The package includes:
+</p>
+
+<ul>
+  <li><code>mws_lab/fetch.py</code> — reproducible data-fetch script</li>
+  <li><code>mws_lab/data/worldbank_data.csv</code> — World Bank WDI extract</li>
+  <li><code>mws_lab/data/input.json</code> — indicator configuration</li>
+</ul>
+
+<!-- ============================================================ -->
+<h2 id="validation">Validation</h2>
+
+<p>Five validation checks are executed at v1.0.0. All pass.</p>
+
+<table>
+  <thead><tr><th>Check</th><th>Result</th></tr></thead>
+  <tbody>
+    <tr><td>Model fit</td><td>R² = 0.812 (adjusted 0.744)</td></tr>
+    <tr><td>Multicollinearity</td><td>κ(X) ≈ 78,500 (reported)</td></tr>
+    <tr><td>Pairwise correlations</td><td>r = −0.89 (irrigated ↔ population)</td></tr>
+    <tr><td>Data completeness</td><td>No imputation, no interpolation</td></tr>
+    <tr><td>Causal claims</td><td>None (associational only)</td></tr>
+  </tbody>
+</table>
+
+<!-- ============================================================ -->
+<h2 id="limits">Scope &amp; Limits</h2>
+
+<h3>What mws-lab supports</h3>
+<ul>
+  <li>Reproducible data extraction from World Bank WDI.</li>
+  <li>OLS regression with full diagnostics (VIF, condition number, CIs).</li>
+  <li>Pairwise Pearson correlations on pairwise-complete observations.</li>
+  <li>Open manuscript (CC-BY-4.0) and open code (MIT).</li>
+  <li>Python package (PyPI: <code>mws-lab</code>).</li>
+</ul>
+
+<h3>What mws-lab does not support</h3>
+<ul>
+  <li>Causal inference (no quasi-experimental design).</li>
+  <li>Basin-level disaggregation (national indicators only).</li>
+  <li>Direct climate variables in the regression.</li>
+  <li>Sub-annual or seasonal analysis.</li>
+  <li>Cross-country generalization.</li>
+</ul>
+
+<div class="callout blue">
+  <strong>Design philosophy.</strong> mws-lab is a research project, not a
+  predictive model or a policy tool. Its purpose is to describe associations
+  and to generate hypotheses, not to make forecasts or causal claims.
+</div>
+
+<!-- ============================================================ -->
+<h2 id="citation">Citation</h2>
+
+<h3>Zenodo Archive</h3>
+<pre><code>@software{baladi2026mws_zenodo,
+  author       = {Baladi, Samir},
+  title        = {{Water Scarcity in Morocco}: A Multivariate Analysis
+                  of Climatic, Agricultural, and Socioeconomic Drivers},
+  year         = {2026},
+  publisher    = {Zenodo},
+  version      = {1.0.0},
+  doi          = {10.5281/zenodo.23884236},
+  url          = {https://doi.org/10.5281/zenodo.23884236},
+  note         = {Ronin Institute / Rite of Renaissance}
+}</code></pre>
+
+<h3>APA (inline)</h3>
+<blockquote>
+  Baladi, S. (2026). <em>Water scarcity in Morocco: A multivariate analysis
+  of climatic, agricultural, and socioeconomic drivers</em>
+  (Version 1.0.0). Zenodo.
+  https://doi.org/10.5281/zenodo.23884236
+</blockquote>
+
+<!-- ============================================================ -->
+<h2 id="status">Status</h2>
+
+<table>
+  <thead><tr><th>Component</th><th>Status</th></tr></thead>
+  <tbody>
+    <tr><td>Manuscript</td><td>Published (Zenodo · Figshare)</td></tr>
+    <tr><td>Figures (7)</td><td>Published (Figshare)</td></tr>
+    <tr><td>Data (WDI)</td><td>Open (CC-BY-4.0)</td></tr>
+    <tr><td>Python package</td><td>Published (PyPI: <code>mws-lab</code>)</td></tr>
+    <tr><td>Website</td><td>Published (Netlify)</td></tr>
+    <tr><td>Analysis</td><td>OLS, n = 16, R² = 0.812</td></tr>
+    <tr><td>Diagnostics</td><td>VIF, condition number, CIs</td></tr>
+    <tr><td>Causal claims</td><td>None (associational only)</td></tr>
+  </tbody>
+</table>
+
+<div class="callout violet" style="margin-top: 2rem;">
+  <strong>Version 1.0.0 published.</strong> The analysis is exploratory and
+  associational. No causal claims are made. All relationships are reported
+  as associations, not as causal effects.
+</div>
+
+</article>
+</div>
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="logo">mws-lab</div>
+        <p>Water Scarcity in Morocco — A Multivariate Analysis of Climatic, Agricultural, and Socioeconomic Drivers.</p>
+        <p>Exploratory associational analysis. No causal claims.</p>
+        <div class="footer-meta">
+          Version 1.0.0 · November 2026<br/>
+          ORCID: <a href="https://orcid.org/0009-0003-8903-0029">0009-0003-8903-0029</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="dashboard.html">Dashboard</a></li>
+          <li><a href="reports.html">Reports</a></li>
+          <li><a href="documentation.html">Documentation</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Code Repositories</h4>
+        <ul>
+          <li><a href="https://github.com/gitdeeper15/mws-lab">GitHub (Primary)</a></li>
+          <li><a href="https://gitlab.com/gitdeeper15/mws-lab">GitLab</a></li>
+          <li><a href="https://codeberg.org/gitdeeper15/mws-lab">Codeberg</a></li>
+          <li><a href="https://bitbucket.org/gitdeeper15/mws-lab">Bitbucket</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Resources</h4>
+        <ul>
+          <li><a href="https://doi.org/10.5281/zenodo.23884236">Zenodo DOI</a></li>
+          <li><a href="https://doi.org/10.17605/OSF.IO/5EQC9">OSF Registration</a></li>
+          <li><a href="https://pypi.org/project/mws-lab">PyPI Package</a></li>
+          <li><a href="https://doi.org/10.6084/m9.figshare.34884417">Figshare Archive</a></li>
+          <li><a href="https://orcid.org/0009-0003-8903-0029">ORCID Profile</a></li>
+          <li><a href="mailto:gitdeeper@gmail.com">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>Copyright © mws-lab 2026 | All rights reserved</p>
+      <div class="flinks">
+        <a href="https://github.com/gitdeeper15/mws-lab">GitHub</a>
+        <a href="https://gitlab.com/gitdeeper15/mws-lab">GitLab</a>
+        <a href="https://orcid.org/0009-0003-8903-0029">ORCID</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  const sections = document.querySelectorAll('h2[id]');
+  const links = document.querySelectorAll('.docs-sidebar a');
+  function highlight() {
+    let current = '';
+    sections.forEach(section => {
+      const top = section.getBoundingClientRect().top;
+      if (top < 150) current = section.id;
+    });
+    links.forEach(link => {
+      link.classList.remove('active');
+      if (link.getAttribute('href') === '#' + current) {
+        link.classList.add('active');
+      }
+    });
+  }
+  window.addEventListener('scroll', highlight);
+  highlight();
+});
+</script>
+
+</body>
+</html>
