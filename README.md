@@ -380,6 +380,8 @@ See [`PUBLICATION/water_scarcity_morocco.pdf`](PUBLICATION/water_scarcity_morocc
 | Zenodo | [doi.org/10.5281/zenodo.23884236](https://doi.org/10.5281/zenodo.23884236) | Citable DOI, manuscript archive |
 | ORCID | [orcid.org/0009-0003-8903-0029](https://orcid.org/0009-0003-8903-0029) | Researcher identity |
 | World Bank Data | [data.worldbank.org/country/morocco](https://data.worldbank.org/country/morocco) | Source of the five WDI indicators |
+| **Website (primary)** | [gitdeeper15.github.io/mws-lab](https://gitdeeper15.github.io/mws-lab/) | GitHub Pages (primary) |
+| **Website (backup)** | [mws-lab.netlify.app](https://mws-lab.netlify.app/) | Netlify (backup) |
 
 ---
 
