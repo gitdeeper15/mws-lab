@@ -11,7 +11,7 @@
 [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.23884236-1B4F72?logo=zenodo&logoColor=white)](https://doi.org/10.5281/zenodo.23884236)
 [![PyPI](https://img.shields.io/badge/PyPI-mws--lab-3775A9?logo=pypi&logoColor=white)](https://pypi.org/project/mws-lab/)
 [![Figshare](https://img.shields.io/badge/Figshare-10.6084%2Fm9.figshare.34884417-FC4B00?logo=figshare&logoColor=white)](https://doi.org/10.6084/m9.figshare.34884417)
-[![Website](https://img.shields.io/badge/website-mws--lab.netlify.app-00C7B7?logo=netlify&logoColor=white)](https://mws-lab.netlify.app)
+[![Website](https://img.shields.io/badge/website-gitdeeper15.github.io%2Fmws-lab-00C7B7)](https://gitdeeper15.github.io/mws-lab/)
 [![ORCID](https://img.shields.io/badge/ORCID-0009--0003--8903--0029-A6CE39?logo=orcid&logoColor=white)](https://orcid.org/0009-0003-8903-0029)
 [![Domain](https://img.shields.io/badge/domain-Earth%20%26%20Environmental%20Sciences-2e8b57)]()
 [![Data](https://img.shields.io/badge/data-World%20Bank%20WDI-1B4F72)](https://data.worldbank.org/country/morocco)
